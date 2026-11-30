@@ -2036,25 +2036,60 @@ def _hesc(t: str) -> str:
     return str(t).replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
 
 
+ACC_GUIDE = ("구간 = 장기로 모을 때 이 가격대에서 나눠 사기 · 거리 = 지금 가격에서 그 구간까지(−면 지금보다 아래) · "
+             "비중 = 그 구간에서 살 몫 · 포기선 = 이 아래로 일봉 마감하면 모으기 멈춤")
+
+
+def acc_state(it: dict) -> str:
+    """'broken' 포기선 아래 / 'above' 구간이 전부 지금 가격보다 위 / 'ok'"""
+    p, inv = it.get("price"), it.get("inval")
+    if inv and p is not None and p < inv:
+        return "broken"
+    if it.get("zones") and all((z.get("hi_pct") or 0) > 0 for z in it["zones"]):
+        return "above"
+    return "ok"
+
+
+def acc_cand_rows(out: dict, n: int = 8) -> list:
+    rows = []
+    for x in out["candidates"][:n]:
+        st = x["structure"]
+        if st.get("rs26") is None:
+            continue
+        rows.append({"name": (kname(x["ticker"]) or x["ticker"]), "ticker": x["ticker"], "price": x["price"], "cloud": st.get("cloud") or "-",
+                     "rs26": st["rs26"], "w50": "↑" if st.get("wma50_up") else ("↓" if st.get("wma50_up") is False else "-"),
+                     "ath": st.get("ath_pct"), "years": round((st.get("weeks") or 0) / 52, 1)})
+    return rows
+
+
 def tg_accumulate(out: dict) -> list:
-    msgs = ["🧺 <b>주간 모으기 구간</b>\n<i>주봉 마감 기준 · 구간에 닿으면 알림</i>"]
+    msgs = ["🧺 <b>주간 모으기 구간</b> (매주 월요일, 주봉 마감 기준)\n<i>" + _hesc(ACC_GUIDE) + "</i>"]
     for it in out["items"]:
         st = it["structure"]
         cloud = {"위": "🟢구름 위", "안": "🟡구름 안", "아래": "🔴구름 아래"}.get(st.get("cloud"), "")
+        state = acc_state(it)
+        head = f"<b>{_hesc(kname(it['ticker']) or it['ticker'])}</b> {krw_short(it['price'])}원 · {cloud}"
+        if it.get("note"):
+            head += f"\n<i>{_hesc(it['note'])}</i>"
+        if state == "broken":
+            msgs.append(head + f"\n⛔ <b>포기선 {krw_short(it['inval'])}원이 이미 깨짐</b> ({(it.get('inval_pct') or 0):+.0f}%) → <b>모으기 멈춤</b>. 다시 올라서면 그때 새로 계산해요.")
+            continue
         rows = [f"{'':2}{'구간':<17}{'거리':>5} {'비중':>4}"]
         for i, z in enumerate(it["zones"], 1):
             rng = f"{krw_short(z['lo'])}~{krw_short(z['hi'])}"
             rows.append(f"{i:<2}{rng:<17}{z['hi_pct']:>+5.0f}% {(str(z['weight']) + '%') if z.get('weight') is not None else '-':>4}")
         if it.get("inval"):
             rows.append(f"✋ 포기 {krw_short(it['inval']):<12}{(it.get('inval_pct') or 0):>+5.0f}%")
-        head = f"<b>{_hesc(kname(it['ticker']) or it['ticker'])}</b> {krw_short(it['price'])}원 · {cloud}"
-        if it.get("note"):
-            head += f"\n<i>{_hesc(it['note'])}</i>"
-        msgs.append(head + "\n<pre>" + _hesc("\n".join(rows)) + "</pre>")
-    c = [x for x in out["candidates"][:6] if x["structure"].get("rs26") is not None]
+        tail = "\n⚠️ 구간이 전부 지금 가격보다 위예요 (예전에 정한 값). 지금은 해당 없음." if state == "above" else ""
+        msgs.append(head + "\n<pre>" + _hesc("\n".join(rows)) + "</pre>" + tail)
+    c = acc_cand_rows(out)
     if c:
-        rows = [f"{'종목':<8}{'구름':<4}{'26주 BTC대비':>10}"] + [f"{(kname(x['ticker']) or x['ticker'])[:6]:<8}{x['structure']['cloud']:<4}{x['structure']['rs26']:>+9.0f}%" for x in c]
-        msgs.append("🔎 <b>구조 좋은 후보</b> (볼 만한 구조, 매수 신호 아님)\n<pre>" + _hesc("\n".join(rows)) + "</pre>")
+        rows = [f"{'코인':<7}{'가격':>9} {'구름':<3}{'BTC대비':>7} {'50주':>3} {'고점대비':>6}"]
+        rows += [f"{r['name'][:6]:<7}{krw_short(r['price']):>9} {r['cloud']:<3}{r['rs26']:>+6.0f}% {r['w50']:>3} {(r['ath'] if r['ath'] is not None else 0):>+5.0f}%" for r in c]
+        msgs.append("🔎 <b>구조가 좋은 코인</b> — 사라는 신호가 아니라 <b>눈여겨볼 후보</b>예요\n"
+                    "<i>2년 이상 거래 · 주봉 구름 안이나 위 · 50주선이 오르거나 최근 반년 비트보다 강함</i>\n"
+                    "<pre>" + _hesc("\n".join(rows)) + "</pre>"
+                    "<i>구름: 위=장기 상승, 안=다지는 중 · BTC대비: 최근 26주 동안 비트보다 몇 % 더 올랐나 · 50주: 50주 평균선 방향 · 고점대비: 역대 최고가에서 얼마나 내려왔나</i>")
     return ["\n\n".join(msgs)] if sum(len(m) for m in msgs) < 3800 else msgs
 
 
@@ -2062,16 +2097,23 @@ def slack_accumulate(out: dict):
     lines = []
     for it in out["items"]:
         st = it["structure"]
-        zs = " / ".join(f"{fmt_krw(z['lo'])}~{fmt_krw(z['hi'])}({z['hi_pct']:+.0f}%)" for z in it["zones"])
         tag = "직접" if it["source"] == "manual" else "자동"
-        lines.append(f"*{label(it['ticker'])}* {fmt_krw(it['price'])} · 주봉 구름 {st.get('cloud') or '-'} [{tag}]\n"
-                     f"  구간 {zs}\n  포기선 {fmt_krw(it['inval'])}" + (f" ({it['inval_pct']:+.0f}%)" if it.get('inval_pct') is not None else ""))
-    cand = ", ".join(f"{label(c['ticker'])}(구름 {c['structure']['cloud']}, BTC 대비 26주 {c['structure']['rs26']:+.0f}%)"
-                     for c in out["candidates"][:6] if c["structure"].get("rs26") is not None)
-    blocks = [_md("🧺 *주간 모으기 구간* (주봉 마감 기준으로 다시 계산)\n" + "\n".join(lines))]
-    if cand:
-        blocks.append(_md("*구조가 좋은 후보* (2년 이상 거래, 주봉 구름 안/위, 50주선 상승 또는 BTC보다 강함)\n" + cand))
-    blocks.append(_ctx("구간에 닿으면 알림이 갑니다. 지정가는 직접 걸어 두세요. 후보는 '사라'가 아니라 '볼 만한 구조'라는 뜻입니다."))
+        state = acc_state(it)
+        head = f"*{label(it['ticker'])}* {fmt_krw(it['price'])} · 주봉 구름 {st.get('cloud') or '-'} [{tag}]"
+        if state == "broken":
+            lines.append(head + f"\n  ⛔ 포기선 {fmt_krw(it['inval'])}이 이미 깨짐 ({it['inval_pct']:+.0f}%) → *모으기 멈춤*")
+            continue
+        zs = " / ".join(f"{fmt_krw(z['lo'])}~{fmt_krw(z['hi'])}({z['hi_pct']:+.0f}%, {z.get('weight') or '-'}%)" for z in it["zones"])
+        lines.append(head + f"\n  구간 {zs}\n  포기선 {fmt_krw(it['inval'])}" + (f" ({it['inval_pct']:+.0f}%)" if it.get('inval_pct') is not None else "")
+                     + ("\n  ⚠️ 구간이 전부 지금 가격보다 위 — 지금은 해당 없음" if state == "above" else ""))
+    blocks = [_md("🧺 *주간 모으기 구간* (매주 월요일, 주봉 마감 기준)\n_" + ACC_GUIDE + "_\n" + "\n".join(lines))]
+    c = acc_cand_rows(out)
+    if c:
+        tbl = [f"{'코인':<8}{'가격':>10}  {'구름':<3}{'BTC대비(26주)':>11}  {'50주선':>4}  {'고점대비':>6}"]
+        tbl += [f"{r['name'][:7]:<8}{krw_short(r['price']):>10}  {r['cloud']:<3}{r['rs26']:>+10.0f}%  {r['w50']:>4}  {(r['ath'] if r['ath'] is not None else 0):>+6.0f}%" for r in c]
+        blocks.append(_md("*🔎 구조가 좋은 코인* — 사라는 신호가 아니라 눈여겨볼 후보\n_2년 이상 거래 · 주봉 구름 안이나 위 · 50주선 상승 또는 최근 반년 비트보다 강함_\n```" + "\n".join(tbl) + "```"))
+        blocks.append(_ctx("구름: 위=장기 상승, 안=다지는 중 · BTC대비: 최근 26주 동안 비트보다 몇 % 더 올랐나 · 50주선: 50주 평균선 방향 · 고점대비: 역대 최고가에서 얼마나 내려왔나"))
+    blocks.append(_ctx("구간에 닿으면 알림이 갑니다. 지정가는 직접 걸어 두세요."))
     slack_post("🧺 주간 모으기 구간", blocks, tg=tg_accumulate(out))
 
 
