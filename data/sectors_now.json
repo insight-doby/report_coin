@@ -1,81 +1,207 @@
 {
- "checked_at": "2026-12-11T06:20:29+09:00",
+ "checked_at": "2026-12-11T06:30:40+09:00",
  "sectors": [
   {
-   "group": "오라클",
-   "n": 10,
-   "median": 0.14,
-   "n10": 2,
-   "n5": 3,
+   "group": "RWA",
+   "n": 23,
+   "median": -1.51,
+   "n10": 4,
+   "n5": 4,
    "hot": true,
-   "need": 2,
+   "need": 4,
    "top": [
     {
-     "tk": "UMA",
-     "chg": 39.06,
-     "name": "우마",
-     "leader": false
-    },
-    {
-     "tk": "XYO",
-     "chg": 10.59,
-     "name": "엑스와이오",
-     "leader": false
-    },
-    {
-     "tk": "API3",
-     "chg": 6.0,
-     "name": "에이피아이쓰리",
-     "leader": false
-    },
-    {
-     "tk": "RLC",
-     "chg": 2.41,
-     "name": "아이젝",
-     "leader": false
-    },
-    {
-     "tk": "TRB",
-     "chg": 0.19,
-     "name": "텔러",
-     "leader": false
-    },
-    {
-     "tk": "PYTH",
-     "chg": 0.09,
-     "name": "피스네트워크",
+     "tk": "EDEN",
+     "chg": 18.18,
+     "name": "오픈에덴",
      "leader": true
+    },
+    {
+     "tk": "GRASS",
+     "chg": 10.99,
+     "name": "그래스",
+     "leader": false
+    },
+    {
+     "tk": "MANTRA",
+     "chg": 10.87,
+     "name": "만트라",
+     "leader": true
+    },
+    {
+     "tk": "ALGO",
+     "chg": 10.24,
+     "name": "알고랜드",
+     "leader": true
+    },
+    {
+     "tk": "KERNEL",
+     "chg": 0.68,
+     "name": "커널다오",
+     "leader": false
+    },
+    {
+     "tk": "POLYX",
+     "chg": 0.07,
+     "name": "폴리매쉬",
+     "leader": false
     }
    ],
    "leaders": [
     {
-     "tk": "PYTH",
-     "chg": 0.09,
-     "name": "피스네트워크",
-     "excess": 1.5
+     "tk": "MANTRA",
+     "chg": 10.87,
+     "name": "만트라",
+     "excess": 8.1
+    },
+    {
+     "tk": "EDEN",
+     "chg": 18.18,
+     "name": "오픈에덴",
+     "excess": 2.2
+    },
+    {
+     "tk": "RSR",
+     "chg": -0.49,
+     "name": "리저브라이트",
+     "excess": 1.7
+    },
+    {
+     "tk": "ALGO",
+     "chg": 10.24,
+     "name": "알고랜드",
+     "excess": 1.4
+    },
+    {
+     "tk": "ONDO",
+     "chg": -2.58,
+     "name": "온도파이낸스",
+     "excess": 1.2
     }
    ],
    "laggard_leaders": [
-    "PYTH"
+    "RSR",
+    "ONDO"
    ],
    "members": [
-    "API3",
+    "ALGO",
+    "CFG",
+    "CHR",
+    "CPOOL",
+    "CSPR",
+    "CTC",
+    "EDEN",
+    "EL",
+    "GRASS",
+    "INJ",
+    "KERNEL",
     "LINK",
-    "PHA",
-    "PYTH",
+    "MANTRA",
+    "META",
+    "ONDO",
+    "PLUME",
+    "POLYX",
+    "RE",
     "RED",
-    "RLC",
-    "TRB",
-    "UMA",
-    "XYO",
-    "ZKP"
+    "RSR",
+    "SYRUP",
+    "TRAC",
+    "XLM"
    ],
-   "value": 10572702104
+   "value": 42118140368,
+   "picks": [
+    {
+     "ticker": "EDEN",
+     "setup": "sector_lead",
+     "setup_label": "섹터 대장",
+     "state": "now",
+     "price": 169.0,
+     "chg24": 18.18,
+     "entry": 169.0,
+     "zone_lo": 165.6,
+     "zone_hi": 170.7,
+     "stop": 152.1,
+     "t1": 202.8,
+     "t2": 219.7,
+     "stop_pct": 10.0,
+     "t1_pct": 20.0,
+     "t2_pct": 30.0,
+     "rr1": 2.0,
+     "rr2": 3.0,
+     "score": 70,
+     "group": "RWA",
+     "max_hold_h": 72,
+     "reasons": [
+      "RWA 섹터 과열 (+10% 넘은 종목 4/23, 중앙값 -1.5%)",
+      "이 섹터의 대장 — 과거 섹터가 뜰 때 평균보다 +2.2%p 더 올랐던 종목",
+      "지금 24시간 +18.2%로 섹터를 이끄는 중"
+     ],
+     "risks": [
+      "이미 많이 오른 종목을 따라 사는 매매 — 하루 변동이 큼, 비중 작게",
+      "시장 신호등 '매수 금지' — 약세 구간에선 이 방법도 본전 수준이었음"
+     ],
+     "metrics": {},
+     "rs7": null,
+     "value24": 27902775775.22065,
+     "ai": {
+      "status": "unverified",
+      "note": "",
+      "positive": null
+     },
+     "valid_hours": 0,
+     "sig_key": "EDEN-sector-RWA",
+     "id": "EDEN-sector_lead-202612110630",
+     "issued_at": "2026-12-11T06:30:40+09:00"
+    },
+    {
+     "ticker": "ALGO",
+     "setup": "sector_lead",
+     "setup_label": "섹터 대장",
+     "state": "now",
+     "price": 140.0,
+     "chg24": 10.24,
+     "entry": 140.0,
+     "zone_lo": 137.2,
+     "zone_hi": 141.4,
+     "stop": 126.0,
+     "t1": 168.0,
+     "t2": 182.0,
+     "stop_pct": 10.0,
+     "t1_pct": 20.0,
+     "t2_pct": 30.0,
+     "rr1": 2.0,
+     "rr2": 3.0,
+     "score": 70,
+     "group": "RWA",
+     "max_hold_h": 72,
+     "reasons": [
+      "RWA 섹터 과열 (+10% 넘은 종목 4/23, 중앙값 -1.5%)",
+      "이 섹터의 대장 — 과거 섹터가 뜰 때 평균보다 +1.4%p 더 올랐던 종목",
+      "지금 24시간 +10.2%로 섹터를 이끄는 중"
+     ],
+     "risks": [
+      "이미 많이 오른 종목을 따라 사는 매매 — 하루 변동이 큼, 비중 작게",
+      "시장 신호등 '매수 금지' — 약세 구간에선 이 방법도 본전 수준이었음"
+     ],
+     "metrics": {},
+     "rs7": null,
+     "value24": 4700631379.403801,
+     "ai": {
+      "status": "unverified",
+      "note": "",
+      "positive": null
+     },
+     "valid_hours": 0,
+     "sig_key": "ALGO-sector-RWA",
+     "id": "ALGO-sector_lead-202612110630",
+     "issued_at": "2026-12-11T06:30:40+09:00"
+    }
+   ]
   },
   {
    "group": "옵티미즘",
    "n": 5,
-   "median": -0.22,
+   "median": -0.02,
    "n10": 1,
    "n5": 1,
    "hot": false,
@@ -83,7 +209,7 @@
    "top": [
     {
      "tk": "CYBER",
-     "chg": 108.2,
+     "chg": 105.74,
      "name": "사이버",
      "leader": false
     },
@@ -95,7 +221,7 @@
     },
     {
      "tk": "OP",
-     "chg": -0.22,
+     "chg": -0.02,
      "name": "옵티미즘",
      "leader": true
     },
@@ -121,7 +247,7 @@
     },
     {
      "tk": "OP",
-     "chg": -0.22,
+     "chg": -0.02,
      "name": "옵티미즘",
      "excess": 0.3
     }
@@ -137,12 +263,12 @@
     "TRB",
     "WLD"
    ],
-   "value": 14075285174
+   "value": 14160666810
   },
   {
    "group": "인터체인",
    "n": 5,
-   "median": -0.67,
+   "median": -0.68,
    "n10": 1,
    "n5": 1,
    "hot": false,
@@ -150,7 +276,7 @@
    "top": [
     {
      "tk": "CKB",
-     "chg": 21.0,
+     "chg": 21.23,
      "name": "너보스",
      "leader": false
     },
@@ -162,13 +288,13 @@
     },
     {
      "tk": "W",
-     "chg": -0.67,
+     "chg": -0.68,
      "name": "웜홀",
      "leader": true
     },
     {
      "tk": "PHA",
-     "chg": -2.69,
+     "chg": -2.32,
      "name": "팔라네트워크",
      "leader": false
     },
@@ -182,7 +308,7 @@
    "leaders": [
     {
      "tk": "W",
-     "chg": -0.67,
+     "chg": -0.68,
      "name": "웜홀",
      "excess": 0.9
     }
@@ -197,7 +323,7 @@
     "TRAC",
     "W"
    ],
-   "value": 3685990889
+   "value": 3695112796
   },
   {
    "group": "아발란체",
@@ -210,7 +336,7 @@
    "top": [
     {
      "tk": "UMA",
-     "chg": 39.06,
+     "chg": 39.84,
      "name": "우마",
      "leader": false
     },
@@ -240,7 +366,7 @@
     },
     {
      "tk": "AVAX",
-     "chg": -1.16,
+     "chg": -1.09,
      "name": "아발란체",
      "leader": false
     }
@@ -256,50 +382,50 @@
     "SWAP",
     "UMA"
    ],
-   "value": 10501225428
+   "value": 10508196054
   },
   {
    "group": "게임",
    "n": 32,
-   "median": 0.79,
+   "median": 0.67,
    "n10": 4,
-   "n5": 7,
+   "n5": 8,
    "hot": false,
    "need": 5,
    "top": [
     {
      "tk": "A8",
-     "chg": 15.76,
+     "chg": 16.21,
      "name": "에인션트8",
      "leader": false
     },
     {
      "tk": "SKL",
-     "chg": 14.18,
+     "chg": 15.84,
      "name": "스케일",
      "leader": false
     },
     {
      "tk": "APE",
-     "chg": 13.59,
+     "chg": 13.76,
      "name": "에이프코인",
      "leader": false
     },
     {
      "tk": "MPLX",
-     "chg": 10.68,
+     "chg": 12.2,
      "name": "메타플렉스",
      "leader": false
     },
     {
      "tk": "PYR",
-     "chg": 7.57,
+     "chg": 7.39,
      "name": "불칸포지드",
      "leader": true
     },
     {
      "tk": "MBX",
-     "chg": 6.49,
+     "chg": 5.93,
      "name": "마브렉스",
      "leader": false
     }
@@ -307,7 +433,7 @@
    "leaders": [
     {
      "tk": "SAND",
-     "chg": -1.0,
+     "chg": -0.72,
      "name": "샌드박스",
      "excess": 1.3
     },
@@ -319,7 +445,7 @@
     },
     {
      "tk": "PYR",
-     "chg": 7.57,
+     "chg": 7.39,
      "name": "불칸포지드",
      "excess": 0.3
     }
@@ -362,587 +488,76 @@
     "XTER",
     "YGG"
    ],
-   "value": 6586296855
-  },
-  {
-   "group": "AI",
-   "n": 74,
-   "median": -0.23,
-   "n10": 7,
-   "n5": 10,
-   "hot": false,
-   "need": 12,
-   "top": [
-    {
-     "tk": "CYBER",
-     "chg": 108.2,
-     "name": "사이버",
-     "leader": false
-    },
-    {
-     "tk": "SHELL",
-     "chg": 56.95,
-     "name": "마이쉘",
-     "leader": false
-    },
-    {
-     "tk": "REI",
-     "chg": 12.91,
-     "name": "레이",
-     "leader": false
-    },
-    {
-     "tk": "0G",
-     "chg": 12.84,
-     "name": "제로지",
-     "leader": false
-    },
-    {
-     "tk": "FORT",
-     "chg": 12.51,
-     "name": "포르타",
-     "leader": false
-    },
-    {
-     "tk": "GRASS",
-     "chg": 11.26,
-     "name": "그래스",
-     "leader": false
-    }
-   ],
-   "leaders": [
-    {
-     "tk": "Q",
-     "chg": 1.59,
-     "name": "쿼크에이아이",
-     "excess": 7.4
-    },
-    {
-     "tk": "VIRTUAL",
-     "chg": -0.84,
-     "name": "버추얼프로토콜",
-     "excess": 3.6
-    },
-    {
-     "tk": "NIL",
-     "chg": -10.62,
-     "name": "닐리온",
-     "excess": 3.4
-    },
-    {
-     "tk": "RENDER",
-     "chg": -2.36,
-     "name": "렌더토큰",
-     "excess": 2.4
-    },
-    {
-     "tk": "TAO",
-     "chg": -2.44,
-     "name": "비트텐서",
-     "excess": 2.3
-    }
-   ],
-   "laggard_leaders": [
-    "Q",
-    "VIRTUAL",
-    "NIL",
-    "RENDER",
-    "TAO"
-   ],
-   "members": [
-    "0G",
-    "AEON",
-    "AGI",
-    "AI",
-    "AIA",
-    "AIOZ",
-    "AKT",
-    "ALLO",
-    "AR",
-    "ARKM",
-    "ATH",
-    "AWE",
-    "C",
-    "CARV",
-    "CHR",
-    "COOKIE",
-    "CP",
-    "CYBER",
-    "DATA",
-    "DKA",
-    "DOS",
-    "EGLD",
-    "EIGEN",
-    "FLOCK",
-    "FLUX",
-    "FORT",
-    "GHX",
-    "GLM",
-    "GRASS",
-    "GRT",
-    "HOLO",
-    "HPP",
-    "ICP",
-    "IN",
-    "IO",
-    "IOTX",
-    "IQ",
-    "KAITO",
-    "KGEN",
-    "KITE",
-    "LA",
-    "LPT",
-    "MAGIC",
-    "MIRA",
-    "NEAR",
-    "NEWT",
-    "NIL",
-    "OPEN",
-    "OPG",
-    "PHA",
-    "PIEVERSE",
-    "POD",
-    "PRL",
-    "PROMPT",
-    "Q",
-    "RECALL",
-    "REI",
-    "RENDER",
-    "RLC",
-    "ROBO",
-    "SAHARA",
-    "SAPIEN",
-    "SENT",
-    "SHELL",
-    "TAO",
-    "THQ",
-    "TRAC",
-    "UB",
-    "US",
-    "VANA",
-    "VIRTUAL",
-    "VVV",
-    "WAL",
-    "XTER"
-   ],
-   "value": 66667980400
-  },
-  {
-   "group": "레이어2",
-   "n": 45,
-   "median": -0.33,
-   "n10": 4,
-   "n5": 5,
-   "hot": false,
-   "need": 7,
-   "top": [
-    {
-     "tk": "CYBER",
-     "chg": 108.2,
-     "name": "사이버",
-     "leader": false
-    },
-    {
-     "tk": "CKB",
-     "chg": 21.0,
-     "name": "너보스",
-     "leader": false
-    },
-    {
-     "tk": "A8",
-     "chg": 15.76,
-     "name": "에인션트8",
-     "leader": false
-    },
-    {
-     "tk": "AL",
-     "chg": 12.84,
-     "name": "아치루트",
-     "leader": false
-    },
-    {
-     "tk": "AZTEC",
-     "chg": 5.12,
-     "name": "아즈텍",
-     "leader": false
-    },
-    {
-     "tk": "MANTA",
-     "chg": 4.51,
-     "name": "만타네트워크",
-     "leader": false
-    }
-   ],
-   "leaders": [
-    {
-     "tk": "DRV",
-     "chg": -1.93,
-     "name": "디라이브",
-     "excess": 7.4
-    },
-    {
-     "tk": "STRK",
-     "chg": 0.36,
-     "name": "스타크넷",
-     "excess": 4.3
-    },
-    {
-     "tk": "ZK",
-     "chg": 0.82,
-     "name": "지케이싱크",
-     "excess": 3.3
-    },
-    {
-     "tk": "MAGIC",
-     "chg": 0.34,
-     "name": "매직",
-     "excess": 2.8
-    },
-    {
-     "tk": "LSK",
-     "chg": 0.0,
-     "name": "리스크",
-     "excess": 2.5
-    }
-   ],
-   "laggard_leaders": [
-    "DRV",
-    "STRK",
-    "ZK",
-    "MAGIC",
-    "LSK"
-   ],
-   "members": [
-    "A8",
-    "AL",
-    "ALT",
-    "ARB",
-    "ASTR",
-    "AZTEC",
-    "BLEND",
-    "BOB",
-    "BOBA",
-    "CELO",
-    "CKB",
-    "COTI",
-    "CTR",
-    "CTSI",
-    "CYBER",
-    "DRV",
-    "IMX",
-    "KAT",
-    "LINEA",
-    "LSK",
-    "MAGIC",
-    "MANTA",
-    "MEGA",
-    "MERL",
-    "METIS",
-    "MNT",
-    "MTL",
-    "OP",
-    "OPEN",
-    "ORDER",
-    "PHA",
-    "POL",
-    "PROM",
-    "PUFFER",
-    "SCR",
-    "SNT",
-    "SONIC",
-    "SOON",
-    "STRK",
-    "STX",
-    "TAIKO",
-    "TOWNS",
-    "ZK",
-    "ZORA",
-    "ZRC"
-   ],
-   "value": 23747363377
-  },
-  {
-   "group": "RWA",
-   "n": 23,
-   "median": -1.51,
-   "n10": 2,
-   "n5": 4,
-   "hot": false,
-   "need": 4,
-   "top": [
-    {
-     "tk": "EDEN",
-     "chg": 15.97,
-     "name": "오픈에덴",
-     "leader": true
-    },
-    {
-     "tk": "GRASS",
-     "chg": 11.26,
-     "name": "그래스",
-     "leader": false
-    },
-    {
-     "tk": "MANTRA",
-     "chg": 9.96,
-     "name": "만트라",
-     "leader": true
-    },
-    {
-     "tk": "ALGO",
-     "chg": 9.45,
-     "name": "알고랜드",
-     "leader": true
-    },
-    {
-     "tk": "KERNEL",
-     "chg": 0.68,
-     "name": "커널다오",
-     "leader": false
-    },
-    {
-     "tk": "POLYX",
-     "chg": 0.07,
-     "name": "폴리매쉬",
-     "leader": false
-    }
-   ],
-   "leaders": [
-    {
-     "tk": "MANTRA",
-     "chg": 9.96,
-     "name": "만트라",
-     "excess": 8.1
-    },
-    {
-     "tk": "EDEN",
-     "chg": 15.97,
-     "name": "오픈에덴",
-     "excess": 2.2
-    },
-    {
-     "tk": "RSR",
-     "chg": -0.49,
-     "name": "리저브라이트",
-     "excess": 1.7
-    },
-    {
-     "tk": "ALGO",
-     "chg": 9.45,
-     "name": "알고랜드",
-     "excess": 1.4
-    },
-    {
-     "tk": "ONDO",
-     "chg": -2.57,
-     "name": "온도파이낸스",
-     "excess": 1.2
-    }
-   ],
-   "laggard_leaders": [
-    "RSR",
-    "ONDO"
-   ],
-   "members": [
-    "ALGO",
-    "CFG",
-    "CHR",
-    "CPOOL",
-    "CSPR",
-    "CTC",
-    "EDEN",
-    "EL",
-    "GRASS",
-    "INJ",
-    "KERNEL",
-    "LINK",
-    "MANTRA",
-    "META",
-    "ONDO",
-    "PLUME",
-    "POLYX",
-    "RE",
-    "RED",
-    "RSR",
-    "SYRUP",
-    "TRAC",
-    "XLM"
-   ],
-   "value": 42017021188
-  },
-  {
-   "group": "AI에이전트",
-   "n": 24,
-   "median": 0.94,
-   "n10": 2,
-   "n5": 5,
-   "hot": false,
-   "need": 4,
-   "top": [
-    {
-     "tk": "REI",
-     "chg": 12.91,
-     "name": "레이",
-     "leader": false
-    },
-    {
-     "tk": "KITE",
-     "chg": 10.96,
-     "name": "카이트",
-     "leader": false
-    },
-    {
-     "tk": "RECALL",
-     "chg": 8.35,
-     "name": "리콜",
-     "leader": false
-    },
-    {
-     "tk": "CAP",
-     "chg": 8.0,
-     "name": "캡",
-     "leader": true
-    },
-    {
-     "tk": "HPP",
-     "chg": 5.13,
-     "name": "하우스파티프로토콜",
-     "leader": false
-    },
-    {
-     "tk": "EPT",
-     "chg": 3.21,
-     "name": "밸런스",
-     "leader": false
-    }
-   ],
-   "leaders": [
-    {
-     "tk": "CAP",
-     "chg": 8.0,
-     "name": "캡",
-     "excess": 6.4
-    },
-    {
-     "tk": "TRAC",
-     "chg": -4.29,
-     "name": "오리진트레일",
-     "excess": 5.3
-    },
-    {
-     "tk": "VIRTUAL",
-     "chg": -0.84,
-     "name": "버추얼프로토콜",
-     "excess": 3.8
-    },
-    {
-     "tk": "MAGIC",
-     "chg": 0.34,
-     "name": "매직",
-     "excess": 3.5
-    }
-   ],
-   "laggard_leaders": [
-    "TRAC",
-    "VIRTUAL",
-    "MAGIC"
-   ],
-   "members": [
-    "AEON",
-    "AGI",
-    "AWE",
-    "BIO",
-    "CAP",
-    "COOKIE",
-    "EPT",
-    "HIVE",
-    "HOLO",
-    "HPP",
-    "IOTX",
-    "IQ",
-    "KITE",
-    "MAGIC",
-    "PHA",
-    "PROMPT",
-    "RECALL",
-    "REI",
-    "RLC",
-    "THQ",
-    "TRAC",
-    "US",
-    "VIRTUAL",
-    "VVV"
-   ],
-   "value": 25336064865
+   "value": 6651998826
   },
   {
    "group": "레이어1",
-   "n": 82,
-   "median": -1.23,
-   "n10": 6,
-   "n5": 9,
+   "n": 83,
+   "median": -1.15,
+   "n10": 9,
+   "n5": 10,
    "hot": false,
    "need": 13,
    "top": [
     {
-     "tk": "SKL",
-     "chg": 14.18,
-     "name": "스케일",
-     "leader": false
-    },
-    {
-     "tk": "KAVA",
-     "chg": 13.28,
-     "name": "카바",
+     "tk": "LM",
+     "chg": 22.18,
+     "name": "레저메타",
      "leader": false
     },
     {
      "tk": "REI",
-     "chg": 12.91,
+     "chg": 16.88,
      "name": "레이",
      "leader": false
     },
     {
-     "tk": "0G",
-     "chg": 12.84,
-     "name": "제로지",
+     "tk": "SKL",
+     "chg": 15.84,
+     "name": "스케일",
      "leader": false
     },
     {
      "tk": "KITE",
-     "chg": 10.96,
+     "chg": 12.41,
      "name": "카이트",
      "leader": false
     },
     {
-     "tk": "INIT",
-     "chg": 10.22,
-     "name": "이니시아",
+     "tk": "KAVA",
+     "chg": 11.8,
+     "name": "카바",
+     "leader": false
+    },
+    {
+     "tk": "BB",
+     "chg": 11.09,
+     "name": "바운스빗",
      "leader": false
     }
    ],
    "leaders": [
     {
      "tk": "XCN",
-     "chg": -1.79,
+     "chg": -0.88,
      "name": "오닉스코인",
      "excess": 3.9
     },
     {
      "tk": "XPL",
-     "chg": -1.77,
+     "chg": -1.39,
      "name": "플라즈마",
      "excess": 3.0
     },
     {
      "tk": "DATA",
-     "chg": -3.69,
+     "chg": -3.5,
      "name": "데이터네트워크",
      "excess": 2.9
     },
     {
      "tk": "S",
-     "chg": 1.06,
+     "chg": 1.25,
      "name": "소닉",
      "excess": 2.8
     },
@@ -1030,6 +645,7 @@
     "STABLE",
     "SUI",
     "TAO",
+    "THETA",
     "TIA",
     "TRX",
     "VANA",
@@ -1044,134 +660,486 @@
     "XTZ",
     "ZETA"
    ],
-   "value": 106272129244
+   "value": 106906638880
   },
   {
-   "group": "디핀",
-   "n": 33,
-   "median": -1.66,
-   "n10": 2,
+   "group": "오라클",
+   "n": 10,
+   "median": 0.03,
+   "n10": 1,
    "n5": 3,
    "hot": false,
-   "need": 5,
+   "need": 2,
    "top": [
     {
-     "tk": "GRASS",
-     "chg": 11.26,
-     "name": "그래스",
+     "tk": "UMA",
+     "chg": 39.84,
+     "name": "우마",
      "leader": false
     },
     {
      "tk": "XYO",
-     "chg": 10.59,
+     "chg": 9.17,
      "name": "엑스와이오",
      "leader": false
     },
     {
-     "tk": "GEOD",
-     "chg": 5.37,
-     "name": "지오드넷",
-     "leader": false
-    },
-    {
-     "tk": "RAD",
-     "chg": 4.95,
-     "name": "래드웍스",
+     "tk": "API3",
+     "chg": 6.0,
+     "name": "에이피아이쓰리",
      "leader": false
     },
     {
      "tk": "RLC",
-     "chg": 2.41,
+     "chg": 2.94,
      "name": "아이젝",
-     "leader": true
+     "leader": false
     },
     {
-     "tk": "HNT",
-     "chg": 1.63,
-     "name": "헬륨",
+     "tk": "TRB",
+     "chg": 0.19,
+     "name": "텔러",
+     "leader": false
+    },
+    {
+     "tk": "PYTH",
+     "chg": -0.13,
+     "name": "피스네트워크",
+     "leader": true
+    }
+   ],
+   "leaders": [
+    {
+     "tk": "PYTH",
+     "chg": -0.13,
+     "name": "피스네트워크",
+     "excess": 1.5
+    }
+   ],
+   "laggard_leaders": [
+    "PYTH"
+   ],
+   "members": [
+    "API3",
+    "LINK",
+    "PHA",
+    "PYTH",
+    "RED",
+    "RLC",
+    "TRB",
+    "UMA",
+    "XYO",
+    "ZKP"
+   ],
+   "value": 10595664762
+  },
+  {
+   "group": "AI",
+   "n": 75,
+   "median": -0.42,
+   "n10": 7,
+   "n5": 10,
+   "hot": false,
+   "need": 12,
+   "top": [
+    {
+     "tk": "CYBER",
+     "chg": 105.74,
+     "name": "사이버",
+     "leader": false
+    },
+    {
+     "tk": "SHELL",
+     "chg": 61.57,
+     "name": "마이쉘",
+     "leader": false
+    },
+    {
+     "tk": "REI",
+     "chg": 16.88,
+     "name": "레이",
+     "leader": false
+    },
+    {
+     "tk": "FORT",
+     "chg": 12.59,
+     "name": "포르타",
+     "leader": false
+    },
+    {
+     "tk": "KITE",
+     "chg": 12.41,
+     "name": "카이트",
+     "leader": false
+    },
+    {
+     "tk": "0G",
+     "chg": 11.01,
+     "name": "제로지",
      "leader": false
     }
    ],
    "leaders": [
     {
-     "tk": "TRAC",
-     "chg": -4.29,
-     "name": "오리진트레일",
-     "excess": 2.7
+     "tk": "Q",
+     "chg": 1.59,
+     "name": "쿼크에이아이",
+     "excess": 7.4
+    },
+    {
+     "tk": "VIRTUAL",
+     "chg": -1.11,
+     "name": "버추얼프로토콜",
+     "excess": 3.6
+    },
+    {
+     "tk": "NIL",
+     "chg": -9.94,
+     "name": "닐리온",
+     "excess": 3.4
+    },
+    {
+     "tk": "RENDER",
+     "chg": -2.17,
+     "name": "렌더토큰",
+     "excess": 2.4
     },
     {
      "tk": "TAO",
      "chg": -2.44,
      "name": "비트텐서",
-     "excess": 2.2
-    },
-    {
-     "tk": "RENDER",
-     "chg": -2.36,
-     "name": "렌더토큰",
-     "excess": 1.8
-    },
-    {
-     "tk": "FIL",
-     "chg": -1.3,
-     "name": "파일코인",
-     "excess": 1.7
-    },
-    {
-     "tk": "RLC",
-     "chg": 2.41,
-     "name": "아이젝",
-     "excess": 0.3
+     "excess": 2.3
     }
    ],
    "laggard_leaders": [
-    "TRAC",
-    "TAO",
+    "Q",
+    "VIRTUAL",
+    "NIL",
     "RENDER",
-    "FIL",
-    "RLC"
+    "TAO"
    ],
    "members": [
+    "0G",
+    "AEON",
+    "AGI",
+    "AI",
+    "AIA",
     "AIOZ",
     "AKT",
-    "ANKR",
+    "ALLO",
     "AR",
+    "ARKM",
     "ATH",
-    "BTT",
-    "FIL",
+    "AWE",
+    "C",
+    "CARV",
+    "CHR",
+    "COOKIE",
+    "CP",
+    "CYBER",
+    "DATA",
+    "DKA",
+    "DOS",
+    "EGLD",
+    "EIGEN",
+    "FLOCK",
     "FLUX",
-    "GEOD",
+    "FORT",
     "GHX",
     "GLM",
     "GRASS",
     "GRT",
-    "HNT",
-    "ICNT",
+    "HOLO",
+    "HPP",
+    "ICP",
+    "IN",
     "IO",
-    "IOTA",
     "IOTX",
+    "IQ",
+    "KAITO",
+    "KGEN",
+    "KITE",
+    "LA",
     "LPT",
-    "MVL",
-    "PEAQ",
+    "MAGIC",
+    "MIRA",
+    "NEAR",
+    "NEWT",
+    "NIL",
+    "OPEN",
+    "OPG",
     "PHA",
+    "PIEVERSE",
     "POD",
-    "POKT",
-    "POWR",
-    "RAD",
+    "PRL",
+    "PROMPT",
+    "Q",
+    "RECALL",
+    "REI",
     "RENDER",
     "RLC",
-    "SC",
-    "SPACE",
+    "ROBO",
+    "SAHARA",
+    "SAPIEN",
+    "SENT",
+    "SHELL",
     "TAO",
+    "THETA",
+    "THQ",
     "TRAC",
-    "XYO"
+    "UB",
+    "US",
+    "VANA",
+    "VIRTUAL",
+    "VVV",
+    "WAL",
+    "XTER"
    ],
-   "value": 16098159987
+   "value": 66770090670
+  },
+  {
+   "group": "AI에이전트",
+   "n": 24,
+   "median": 1.0,
+   "n10": 2,
+   "n5": 5,
+   "hot": false,
+   "need": 4,
+   "top": [
+    {
+     "tk": "REI",
+     "chg": 16.88,
+     "name": "레이",
+     "leader": false
+    },
+    {
+     "tk": "KITE",
+     "chg": 12.41,
+     "name": "카이트",
+     "leader": false
+    },
+    {
+     "tk": "RECALL",
+     "chg": 9.66,
+     "name": "리콜",
+     "leader": false
+    },
+    {
+     "tk": "CAP",
+     "chg": 7.14,
+     "name": "캡",
+     "leader": true
+    },
+    {
+     "tk": "HPP",
+     "chg": 5.16,
+     "name": "하우스파티프로토콜",
+     "leader": false
+    },
+    {
+     "tk": "AEON",
+     "chg": 3.21,
+     "name": "이온",
+     "leader": false
+    }
+   ],
+   "leaders": [
+    {
+     "tk": "CAP",
+     "chg": 7.14,
+     "name": "캡",
+     "excess": 6.4
+    },
+    {
+     "tk": "TRAC",
+     "chg": -4.29,
+     "name": "오리진트레일",
+     "excess": 5.3
+    },
+    {
+     "tk": "VIRTUAL",
+     "chg": -1.11,
+     "name": "버추얼프로토콜",
+     "excess": 3.8
+    },
+    {
+     "tk": "MAGIC",
+     "chg": -0.42,
+     "name": "매직",
+     "excess": 3.5
+    }
+   ],
+   "laggard_leaders": [
+    "TRAC",
+    "VIRTUAL",
+    "MAGIC"
+   ],
+   "members": [
+    "AEON",
+    "AGI",
+    "AWE",
+    "BIO",
+    "CAP",
+    "COOKIE",
+    "EPT",
+    "HIVE",
+    "HOLO",
+    "HPP",
+    "IOTX",
+    "IQ",
+    "KITE",
+    "MAGIC",
+    "PHA",
+    "PROMPT",
+    "RECALL",
+    "REI",
+    "RLC",
+    "THQ",
+    "TRAC",
+    "US",
+    "VIRTUAL",
+    "VVV"
+   ],
+   "value": 25219591910
+  },
+  {
+   "group": "레이어2",
+   "n": 45,
+   "median": -0.78,
+   "n10": 3,
+   "n5": 5,
+   "hot": false,
+   "need": 7,
+   "top": [
+    {
+     "tk": "CYBER",
+     "chg": 105.74,
+     "name": "사이버",
+     "leader": false
+    },
+    {
+     "tk": "CKB",
+     "chg": 21.23,
+     "name": "너보스",
+     "leader": false
+    },
+    {
+     "tk": "A8",
+     "chg": 16.21,
+     "name": "에인션트8",
+     "leader": false
+    },
+    {
+     "tk": "AL",
+     "chg": 5.59,
+     "name": "아치루트",
+     "leader": false
+    },
+    {
+     "tk": "AZTEC",
+     "chg": 5.49,
+     "name": "아즈텍",
+     "leader": false
+    },
+    {
+     "tk": "MANTA",
+     "chg": 4.46,
+     "name": "만타네트워크",
+     "leader": false
+    }
+   ],
+   "leaders": [
+    {
+     "tk": "DRV",
+     "chg": -1.93,
+     "name": "디라이브",
+     "excess": 7.4
+    },
+    {
+     "tk": "STRK",
+     "chg": 0.55,
+     "name": "스타크넷",
+     "excess": 4.3
+    },
+    {
+     "tk": "ZK",
+     "chg": 0.82,
+     "name": "지케이싱크",
+     "excess": 3.3
+    },
+    {
+     "tk": "MAGIC",
+     "chg": -0.42,
+     "name": "매직",
+     "excess": 2.8
+    },
+    {
+     "tk": "LSK",
+     "chg": 0.0,
+     "name": "리스크",
+     "excess": 2.5
+    }
+   ],
+   "laggard_leaders": [
+    "DRV",
+    "STRK",
+    "ZK",
+    "MAGIC",
+    "LSK"
+   ],
+   "members": [
+    "A8",
+    "AL",
+    "ALT",
+    "ARB",
+    "ASTR",
+    "AZTEC",
+    "BLEND",
+    "BOB",
+    "BOBA",
+    "CELO",
+    "CKB",
+    "COTI",
+    "CTR",
+    "CTSI",
+    "CYBER",
+    "DRV",
+    "IMX",
+    "KAT",
+    "LINEA",
+    "LSK",
+    "MAGIC",
+    "MANTA",
+    "MEGA",
+    "MERL",
+    "METIS",
+    "MNT",
+    "MTL",
+    "OP",
+    "OPEN",
+    "ORDER",
+    "PHA",
+    "POL",
+    "PROM",
+    "PUFFER",
+    "SCR",
+    "SNT",
+    "SONIC",
+    "SOON",
+    "STRK",
+    "STX",
+    "TAIKO",
+    "TOWNS",
+    "ZK",
+    "ZORA",
+    "ZRC"
+   ],
+   "value": 23818757190
   },
   {
    "group": "BNB체인",
    "n": 114,
-   "median": -0.98,
+   "median": -0.91,
    "n10": 5,
    "n5": 8,
    "hot": false,
@@ -1179,32 +1147,32 @@
    "top": [
     {
      "tk": "CYBER",
-     "chg": 108.2,
+     "chg": 105.74,
      "name": "사이버",
      "leader": false
     },
     {
      "tk": "EDEN",
-     "chg": 15.97,
+     "chg": 18.18,
      "name": "오픈에덴",
      "leader": false
     },
     {
+     "tk": "MPLX",
+     "chg": 12.2,
+     "name": "메타플렉스",
+     "leader": false
+    },
+    {
      "tk": "KAVA",
-     "chg": 13.28,
+     "chg": 11.8,
      "name": "카바",
      "leader": false
     },
     {
      "tk": "0G",
-     "chg": 12.84,
+     "chg": 11.01,
      "name": "제로지",
-     "leader": false
-    },
-    {
-     "tk": "MPLX",
-     "chg": 10.68,
-     "name": "메타플렉스",
      "leader": false
     },
     {
@@ -1217,25 +1185,25 @@
    "leaders": [
     {
      "tk": "BTR",
-     "chg": -0.1,
+     "chg": -0.11,
      "name": "비트레이어",
      "excess": 4.4
     },
     {
      "tk": "CAP",
-     "chg": 8.0,
+     "chg": 7.14,
      "name": "캡",
      "excess": 3.5
     },
     {
      "tk": "XCN",
-     "chg": -1.79,
+     "chg": -0.88,
      "name": "오닉스코인",
      "excess": 3.1
     },
     {
      "tk": "NEAR",
-     "chg": -4.01,
+     "chg": -4.4,
      "name": "니어프로토콜",
      "excess": 2.3
     }
@@ -1361,58 +1329,58 @@
     "ZKC",
     "ZKP"
    ],
-   "value": 131016118405
+   "value": 131288837689
   },
   {
    "group": "베이스",
    "n": 70,
-   "median": -0.71,
+   "median": -0.69,
    "n10": 3,
    "n5": 5,
    "hot": false,
    "need": 11,
    "top": [
     {
-     "tk": "SKL",
-     "chg": 14.18,
-     "name": "스케일",
-     "leader": false
-    },
-    {
      "tk": "REI",
-     "chg": 12.91,
+     "chg": 16.88,
      "name": "레이",
      "leader": false
     },
     {
+     "tk": "SKL",
+     "chg": 15.84,
+     "name": "스케일",
+     "leader": false
+    },
+    {
      "tk": "FORT",
-     "chg": 12.51,
+     "chg": 12.59,
      "name": "포르타",
      "leader": false
     },
     {
-     "tk": "SAPIEN",
-     "chg": 9.13,
-     "name": "사피엔",
-     "leader": false
-    },
-    {
      "tk": "RECALL",
-     "chg": 8.35,
+     "chg": 9.66,
      "name": "리콜",
      "leader": false
     },
     {
-     "tk": "SXT",
-     "chg": 4.33,
-     "name": "스페이스앤드타임",
+     "tk": "SAPIEN",
+     "chg": 9.52,
+     "name": "사피엔",
+     "leader": false
+    },
+    {
+     "tk": "BSB",
+     "chg": 4.3,
+     "name": "블록스트리트",
      "leader": false
     }
    ],
    "leaders": [
     {
      "tk": "XCN",
-     "chg": -1.79,
+     "chg": -0.88,
      "name": "오닉스코인",
      "excess": 6.3
     },
@@ -1424,13 +1392,13 @@
     },
     {
      "tk": "MAGIC",
-     "chg": 0.34,
+     "chg": -0.42,
      "name": "매직",
      "excess": 3.1
     },
     {
      "tk": "VIRTUAL",
-     "chg": -0.84,
+     "chg": -1.11,
      "name": "버추얼프로토콜",
      "excess": 2.9
     },
@@ -1519,32 +1487,32 @@
     "ZEST",
     "ZORA"
    ],
-   "value": 39672500031
+   "value": 39547546452
   },
   {
    "group": "아비트럼",
    "n": 25,
-   "median": 0.19,
+   "median": 0.35,
    "n10": 1,
-   "n5": 1,
+   "n5": 2,
    "hot": false,
    "need": 4,
    "top": [
     {
      "tk": "FORT",
-     "chg": 12.51,
+     "chg": 12.59,
      "name": "포르타",
      "leader": false
     },
     {
      "tk": "GRND",
-     "chg": 4.85,
+     "chg": 5.06,
      "name": "슈퍼워크",
      "leader": false
     },
     {
      "tk": "RLC",
-     "chg": 2.41,
+     "chg": 2.94,
      "name": "아이젝",
      "leader": true
     },
@@ -1562,7 +1530,7 @@
     },
     {
      "tk": "OBT",
-     "chg": 2.13,
+     "chg": 1.73,
      "name": "오비터파이낸스",
      "leader": false
     }
@@ -1570,7 +1538,7 @@
    "leaders": [
     {
      "tk": "MAGIC",
-     "chg": 0.34,
+     "chg": -0.42,
      "name": "매직",
      "excess": 2.3
     },
@@ -1588,7 +1556,7 @@
     },
     {
      "tk": "RLC",
-     "chg": 2.41,
+     "chg": 2.94,
      "name": "아이젝",
      "excess": 0.8
     }
@@ -1626,12 +1594,12 @@
     "TRB",
     "XAI"
    ],
-   "value": 4108015633
+   "value": 4120086518
   },
   {
    "group": "밈",
    "n": 25,
-   "median": -1.13,
+   "median": -2.0,
    "n10": 1,
    "n5": 1,
    "hot": false,
@@ -1639,14 +1607,8 @@
    "top": [
     {
      "tk": "AHT",
-     "chg": 54.34,
+     "chg": 62.39,
      "name": "아하토큰",
-     "leader": false
-    },
-    {
-     "tk": "SHIB",
-     "chg": 2.27,
-     "name": "시바이누",
      "leader": false
     },
     {
@@ -1657,39 +1619,45 @@
     },
     {
      "tk": "BRETT",
-     "chg": 0.71,
+     "chg": 0.77,
      "name": "브렛",
      "leader": false
     },
     {
-     "tk": "BONK",
-     "chg": 0.0,
-     "name": "봉크",
+     "tk": "PENGU",
+     "chg": -0.16,
+     "name": "펏지펭귄",
+     "leader": true
+    },
+    {
+     "tk": "PONKE",
+     "chg": -0.2,
+     "name": "폰케",
      "leader": false
     },
     {
-     "tk": "PEPE",
-     "chg": 0.0,
-     "name": "페페",
-     "leader": true
+     "tk": "BOB",
+     "chg": -0.35,
+     "name": "비오비",
+     "leader": false
     }
    ],
    "leaders": [
     {
      "tk": "PENGU",
-     "chg": -0.22,
+     "chg": -0.16,
      "name": "펏지펭귄",
      "excess": 2.8
     },
     {
      "tk": "PEPE",
-     "chg": 0.0,
+     "chg": -2.0,
      "name": "페페",
      "excess": 2.5
     },
     {
      "tk": "TRUMP",
-     "chg": -1.49,
+     "chg": -1.78,
      "name": "오피셜트럼프",
      "excess": 0.7
     }
@@ -1726,50 +1694,50 @@
     "USELESS",
     "WIF"
    ],
-   "value": 25252216513
+   "value": 25319122216
   },
   {
    "group": "솔라나",
    "n": 56,
-   "median": -1.39,
+   "median": -1.79,
    "n10": 2,
    "n5": 3,
    "hot": false,
    "need": 9,
    "top": [
     {
-     "tk": "GRASS",
-     "chg": 11.26,
-     "name": "그래스",
-     "leader": false
-    },
-    {
      "tk": "MPLX",
-     "chg": 10.68,
+     "chg": 12.2,
      "name": "메타플렉스",
      "leader": false
     },
     {
+     "tk": "GRASS",
+     "chg": 10.99,
+     "name": "그래스",
+     "leader": false
+    },
+    {
      "tk": "GEOD",
-     "chg": 5.37,
+     "chg": 5.79,
      "name": "지오드넷",
      "leader": false
     },
     {
      "tk": "AVA",
-     "chg": 3.79,
+     "chg": 4.17,
      "name": "트라발라",
      "leader": false
     },
     {
      "tk": "JTO",
-     "chg": 3.41,
+     "chg": 3.92,
      "name": "지토",
      "leader": false
     },
     {
      "tk": "PRL",
-     "chg": 2.69,
+     "chg": 2.98,
      "name": "펄",
      "leader": false
     }
@@ -1777,31 +1745,31 @@
    "leaders": [
     {
      "tk": "VIRTUAL",
-     "chg": -0.84,
+     "chg": -1.11,
      "name": "버추얼프로토콜",
      "excess": 4.9
     },
     {
      "tk": "ZAMA",
-     "chg": -1.93,
+     "chg": -1.87,
      "name": "자마",
      "excess": 2.7
     },
     {
      "tk": "RENDER",
-     "chg": -2.36,
+     "chg": -2.17,
      "name": "렌더토큰",
      "excess": 2.5
     },
     {
      "tk": "AGI",
-     "chg": -12.08,
+     "chg": -13.14,
      "name": "델리시움",
      "excess": 2.3
     },
     {
      "tk": "TRUMP",
-     "chg": -1.49,
+     "chg": -1.78,
      "name": "오피셜트럼프",
      "excess": 2.2
     }
@@ -1871,12 +1839,135 @@
     "WLFI",
     "ZAMA"
    ],
-   "value": 35353137389
+   "value": 35406571487
+  },
+  {
+   "group": "디핀",
+   "n": 34,
+   "median": -1.36,
+   "n10": 1,
+   "n5": 3,
+   "hot": false,
+   "need": 6,
+   "top": [
+    {
+     "tk": "GRASS",
+     "chg": 10.99,
+     "name": "그래스",
+     "leader": false
+    },
+    {
+     "tk": "XYO",
+     "chg": 9.17,
+     "name": "엑스와이오",
+     "leader": false
+    },
+    {
+     "tk": "GEOD",
+     "chg": 5.79,
+     "name": "지오드넷",
+     "leader": false
+    },
+    {
+     "tk": "RAD",
+     "chg": 3.85,
+     "name": "래드웍스",
+     "leader": false
+    },
+    {
+     "tk": "RLC",
+     "chg": 2.94,
+     "name": "아이젝",
+     "leader": true
+    },
+    {
+     "tk": "HNT",
+     "chg": 1.63,
+     "name": "헬륨",
+     "leader": false
+    }
+   ],
+   "leaders": [
+    {
+     "tk": "TRAC",
+     "chg": -4.29,
+     "name": "오리진트레일",
+     "excess": 2.7
+    },
+    {
+     "tk": "TAO",
+     "chg": -2.44,
+     "name": "비트텐서",
+     "excess": 2.2
+    },
+    {
+     "tk": "RENDER",
+     "chg": -2.17,
+     "name": "렌더토큰",
+     "excess": 1.8
+    },
+    {
+     "tk": "FIL",
+     "chg": -1.85,
+     "name": "파일코인",
+     "excess": 1.7
+    },
+    {
+     "tk": "RLC",
+     "chg": 2.94,
+     "name": "아이젝",
+     "excess": 0.3
+    }
+   ],
+   "laggard_leaders": [
+    "TRAC",
+    "TAO",
+    "RENDER",
+    "FIL",
+    "RLC"
+   ],
+   "members": [
+    "AIOZ",
+    "AKT",
+    "ANKR",
+    "AR",
+    "ATH",
+    "BTT",
+    "FIL",
+    "FLUX",
+    "GEOD",
+    "GHX",
+    "GLM",
+    "GRASS",
+    "GRT",
+    "HNT",
+    "ICNT",
+    "IO",
+    "IOTA",
+    "IOTX",
+    "LPT",
+    "MVL",
+    "PEAQ",
+    "PHA",
+    "POD",
+    "POKT",
+    "POWR",
+    "RAD",
+    "RENDER",
+    "RLC",
+    "SC",
+    "SPACE",
+    "TAO",
+    "THETA",
+    "TRAC",
+    "XYO"
+   ],
+   "value": 16089886042
   },
   {
    "group": "디파이",
    "n": 107,
-   "median": -0.92,
+   "median": -0.76,
    "n10": 2,
    "n5": 7,
    "hot": false,
@@ -1884,19 +1975,19 @@
    "top": [
     {
      "tk": "UMA",
-     "chg": 39.06,
+     "chg": 39.84,
      "name": "우마",
      "leader": false
     },
     {
      "tk": "WOO",
-     "chg": 31.44,
+     "chg": 29.9,
      "name": "우",
      "leader": false
     },
     {
      "tk": "CAP",
-     "chg": 8.0,
+     "chg": 7.14,
      "name": "캡",
      "leader": false
     },
@@ -1907,15 +1998,15 @@
      "leader": false
     },
     {
+     "tk": "GWEI",
+     "chg": 6.37,
+     "name": "이더가스",
+     "leader": true
+    },
+    {
      "tk": "SUSHI",
      "chg": 6.06,
      "name": "스시스왑",
-     "leader": false
-    },
-    {
-     "tk": "API3",
-     "chg": 6.0,
-     "name": "에이피아이쓰리",
      "leader": false
     }
    ],
@@ -1928,7 +2019,7 @@
     },
     {
      "tk": "CHIP",
-     "chg": -5.67,
+     "chg": -6.22,
      "name": "유에스디에이아이",
      "excess": 3.3
     },
@@ -1940,7 +2031,7 @@
     },
     {
      "tk": "GWEI",
-     "chg": 5.83,
+     "chg": 6.37,
      "name": "이더가스",
      "excess": 2.6
     },
@@ -2066,12 +2157,12 @@
     "ZEST",
     "ZRX"
    ],
-   "value": 41881180514
+   "value": 42245965864
   },
   {
    "group": "하이퍼리퀴드",
    "n": 4,
-   "median": 2.91,
+   "median": 3.27,
    "n10": 0,
    "n5": 1,
    "hot": false,
@@ -2079,13 +2170,13 @@
    "top": [
     {
      "tk": "AZTEC",
-     "chg": 5.12,
+     "chg": 5.49,
      "name": "아즈텍",
      "leader": false
     },
     {
      "tk": "BASED",
-     "chg": 4.16,
+     "chg": 4.89,
      "name": "베이스드",
      "leader": false
     },
@@ -2097,7 +2188,7 @@
     },
     {
      "tk": "MOVE",
-     "chg": -1.38,
+     "chg": -1.85,
      "name": "무브먼트",
      "leader": false
     }
@@ -2110,12 +2201,12 @@
     "MOVE",
     "SENT"
    ],
-   "value": 444810572
+   "value": 440935928
   },
   {
    "group": "수이",
    "n": 10,
-   "median": -1.56,
+   "median": -0.67,
    "n10": 0,
    "n5": 1,
    "hot": false,
@@ -2123,57 +2214,57 @@
    "top": [
     {
      "tk": "CAP",
-     "chg": 8.0,
+     "chg": 7.14,
      "name": "캡",
      "leader": false
     },
     {
+     "tk": "HAEDAL",
+     "chg": 0.76,
+     "name": "해달프로토콜",
+     "leader": false
+    },
+    {
+     "tk": "BLUE",
+     "chg": 0.15,
+     "name": "블루핀",
+     "leader": true
+    },
+    {
      "tk": "WAL",
-     "chg": 1.17,
+     "chg": 0.04,
      "name": "월러스",
      "leader": true
     },
     {
      "tk": "AIA",
-     "chg": 1.08,
+     "chg": -0.08,
      "name": "디에이전트에이아이",
      "leader": false
     },
     {
-     "tk": "HAEDAL",
-     "chg": 0.96,
-     "name": "해달프로토콜",
-     "leader": false
-    },
-    {
-     "tk": "MMT",
-     "chg": -1.42,
-     "name": "모멘텀",
-     "leader": false
-    },
-    {
-     "tk": "SONIC",
-     "chg": -1.7,
-     "name": "소닉에스브이엠",
-     "leader": false
+     "tk": "SUI",
+     "chg": -1.25,
+     "name": "수이",
+     "leader": true
     }
    ],
    "leaders": [
     {
      "tk": "WAL",
-     "chg": 1.17,
+     "chg": 0.04,
      "name": "월러스",
      "excess": 2.2
     },
     {
      "tk": "SUI",
-     "chg": -1.74,
+     "chg": -1.25,
      "name": "수이",
      "excess": 1.3
     },
     {
      "tk": "BLUE",
-     "chg": -2.89,
+     "chg": 0.15,
      "name": "블루핀",
      "excess": 0.1
     }
@@ -2195,12 +2286,166 @@
     "US",
     "WAL"
    ],
-   "value": 4720840793
+   "value": 4739212977
+  },
+  {
+   "group": "코스모스",
+   "n": 4,
+   "median": 0.07,
+   "n10": 0,
+   "n5": 0,
+   "hot": false,
+   "need": 2,
+   "top": [
+    {
+     "tk": "TIA",
+     "chg": 1.53,
+     "name": "셀레스티아",
+     "leader": false
+    },
+    {
+     "tk": "ATOM",
+     "chg": 0.15,
+     "name": "코스모스",
+     "leader": false
+    },
+    {
+     "tk": "DYDX",
+     "chg": -0.01,
+     "name": "디와이디엑스",
+     "leader": false
+    },
+    {
+     "tk": "OSMO",
+     "chg": -1.08,
+     "name": "오스모시스",
+     "leader": false
+    }
+   ],
+   "leaders": [],
+   "laggard_leaders": [],
+   "members": [
+    "ATOM",
+    "DYDX",
+    "OSMO",
+    "TIA"
+   ],
+   "value": 401186725
+  },
+  {
+   "group": "트론",
+   "n": 5,
+   "median": 0.0,
+   "n10": 0,
+   "n5": 0,
+   "hot": false,
+   "need": 2,
+   "top": [
+    {
+     "tk": "SUN",
+     "chg": 0.28,
+     "name": "썬",
+     "leader": false
+    },
+    {
+     "tk": "BTT",
+     "chg": 0.0,
+     "name": "비트토렌트",
+     "leader": false
+    },
+    {
+     "tk": "NFT",
+     "chg": 0.0,
+     "name": "에이아이앤에프티",
+     "leader": false
+    },
+    {
+     "tk": "TRX",
+     "chg": 0.0,
+     "name": "트론",
+     "leader": false
+    },
+    {
+     "tk": "JST",
+     "chg": -0.51,
+     "name": "저스트",
+     "leader": false
+    }
+   ],
+   "leaders": [],
+   "laggard_leaders": [],
+   "members": [
+    "BTT",
+    "JST",
+    "NFT",
+    "SUN",
+    "TRX"
+   ],
+   "value": 1384554978
+  },
+  {
+   "group": "스토리지",
+   "n": 7,
+   "median": 0.0,
+   "n10": 0,
+   "n5": 0,
+   "hot": false,
+   "need": 2,
+   "top": [
+    {
+     "tk": "AR",
+     "chg": 1.33,
+     "name": "알위브",
+     "leader": false
+    },
+    {
+     "tk": "WAL",
+     "chg": 0.04,
+     "name": "월러스",
+     "leader": false
+    },
+    {
+     "tk": "BTT",
+     "chg": 0.0,
+     "name": "비트토렌트",
+     "leader": false
+    },
+    {
+     "tk": "ICNT",
+     "chg": 0.0,
+     "name": "임파서블클라우드네트워크",
+     "leader": false
+    },
+    {
+     "tk": "SC",
+     "chg": -0.97,
+     "name": "시아코인",
+     "leader": false
+    },
+    {
+     "tk": "FIL",
+     "chg": -1.85,
+     "name": "파일코인",
+     "leader": false
+    }
+   ],
+   "leaders": [],
+   "laggard_leaders": [],
+   "members": [
+    "AIOZ",
+    "AR",
+    "BTT",
+    "FIL",
+    "ICNT",
+    "SC",
+    "WAL"
+   ],
+   "value": 1111155734
   },
   {
    "group": "ZK",
    "n": 26,
-   "median": 0.04,
+   "median": -0.37,
    "n10": 0,
    "n5": 0,
    "hot": false,
@@ -2208,19 +2453,19 @@
    "top": [
     {
      "tk": "LA",
-     "chg": 4.71,
+     "chg": 4.63,
      "name": "라그랑주",
      "leader": false
     },
     {
      "tk": "SXT",
-     "chg": 4.33,
+     "chg": 3.98,
      "name": "스페이스앤드타임",
      "leader": false
     },
     {
      "tk": "SIGN",
-     "chg": 3.45,
+     "chg": 3.97,
      "name": "사인",
      "leader": false
     },
@@ -2246,7 +2491,7 @@
    "leaders": [
     {
      "tk": "CYS",
-     "chg": -3.09,
+     "chg": -3.04,
      "name": "싸이식",
      "excess": 4.5
     },
@@ -2258,13 +2503,13 @@
     },
     {
      "tk": "STRK",
-     "chg": 0.36,
+     "chg": 0.55,
      "name": "스타크넷",
      "excess": 3.5
     },
     {
      "tk": "MAGIC",
-     "chg": 0.34,
+     "chg": -0.42,
      "name": "매직",
      "excess": 2.8
     }
@@ -2303,166 +2548,12 @@
     "ZKP",
     "ZRC"
    ],
-   "value": 14155508279
-  },
-  {
-   "group": "코스모스",
-   "n": 4,
-   "median": 0.02,
-   "n10": 0,
-   "n5": 0,
-   "hot": false,
-   "need": 2,
-   "top": [
-    {
-     "tk": "TIA",
-     "chg": 1.53,
-     "name": "셀레스티아",
-     "leader": false
-    },
-    {
-     "tk": "DYDX",
-     "chg": 0.41,
-     "name": "디와이디엑스",
-     "leader": false
-    },
-    {
-     "tk": "ATOM",
-     "chg": -0.37,
-     "name": "코스모스",
-     "leader": false
-    },
-    {
-     "tk": "OSMO",
-     "chg": -1.08,
-     "name": "오스모시스",
-     "leader": false
-    }
-   ],
-   "leaders": [],
-   "laggard_leaders": [],
-   "members": [
-    "ATOM",
-    "DYDX",
-    "OSMO",
-    "TIA"
-   ],
-   "value": 403541745
-  },
-  {
-   "group": "트론",
-   "n": 5,
-   "median": 0.0,
-   "n10": 0,
-   "n5": 0,
-   "hot": false,
-   "need": 2,
-   "top": [
-    {
-     "tk": "SUN",
-     "chg": 0.28,
-     "name": "썬",
-     "leader": false
-    },
-    {
-     "tk": "NFT",
-     "chg": 0.0,
-     "name": "에이아이앤에프티",
-     "leader": false
-    },
-    {
-     "tk": "TRX",
-     "chg": 0.0,
-     "name": "트론",
-     "leader": false
-    },
-    {
-     "tk": "JST",
-     "chg": -0.51,
-     "name": "저스트",
-     "leader": false
-    },
-    {
-     "tk": "BTT",
-     "chg": -20.0,
-     "name": "비트토렌트",
-     "leader": false
-    }
-   ],
-   "leaders": [],
-   "laggard_leaders": [],
-   "members": [
-    "BTT",
-    "JST",
-    "NFT",
-    "SUN",
-    "TRX"
-   ],
-   "value": 1384056547
-  },
-  {
-   "group": "스토리지",
-   "n": 7,
-   "median": -0.97,
-   "n10": 0,
-   "n5": 0,
-   "hot": false,
-   "need": 2,
-   "top": [
-    {
-     "tk": "AR",
-     "chg": 1.48,
-     "name": "알위브",
-     "leader": false
-    },
-    {
-     "tk": "WAL",
-     "chg": 1.17,
-     "name": "월러스",
-     "leader": false
-    },
-    {
-     "tk": "ICNT",
-     "chg": 0.0,
-     "name": "임파서블클라우드네트워크",
-     "leader": false
-    },
-    {
-     "tk": "SC",
-     "chg": -0.97,
-     "name": "시아코인",
-     "leader": false
-    },
-    {
-     "tk": "FIL",
-     "chg": -1.3,
-     "name": "파일코인",
-     "leader": false
-    },
-    {
-     "tk": "AIOZ",
-     "chg": -1.93,
-     "name": "아이오즈네트워크",
-     "leader": false
-    }
-   ],
-   "leaders": [],
-   "laggard_leaders": [],
-   "members": [
-    "AIOZ",
-    "AR",
-    "BTT",
-    "FIL",
-    "ICNT",
-    "SC",
-    "WAL"
-   ],
-   "value": 1109371552
+   "value": 14154028001
   },
   {
    "group": "니어",
    "n": 4,
-   "median": -3.16,
+   "median": -3.07,
    "n10": 0,
    "n5": 0,
    "hot": false,
@@ -2476,7 +2567,7 @@
     },
     {
      "tk": "XRP",
-     "chg": -2.64,
+     "chg": -2.45,
      "name": "엑스알피[리플]",
      "leader": true
     },
@@ -2488,7 +2579,7 @@
     },
     {
      "tk": "NEAR",
-     "chg": -4.01,
+     "chg": -4.4,
      "name": "니어프로토콜",
      "leader": true
     }
@@ -2496,13 +2587,13 @@
    "leaders": [
     {
      "tk": "NEAR",
-     "chg": -4.01,
+     "chg": -4.4,
      "name": "니어프로토콜",
      "excess": 1.7
     },
     {
      "tk": "XRP",
-     "chg": -2.64,
+     "chg": -2.45,
      "name": "엑스알피[리플]",
      "excess": 1.4
     }
@@ -2517,8 +2608,91 @@
     "NEAR",
     "XRP"
    ],
-   "value": 51292935794
+   "value": 51538746033
   }
  ],
- "picks": []
+ "picks": [
+  {
+   "ticker": "EDEN",
+   "setup": "sector_lead",
+   "setup_label": "섹터 대장",
+   "state": "now",
+   "price": 169.0,
+   "chg24": 18.18,
+   "entry": 169.0,
+   "zone_lo": 165.6,
+   "zone_hi": 170.7,
+   "stop": 152.1,
+   "t1": 202.8,
+   "t2": 219.7,
+   "stop_pct": 10.0,
+   "t1_pct": 20.0,
+   "t2_pct": 30.0,
+   "rr1": 2.0,
+   "rr2": 3.0,
+   "score": 70,
+   "group": "RWA",
+   "max_hold_h": 72,
+   "reasons": [
+    "RWA 섹터 과열 (+10% 넘은 종목 4/23, 중앙값 -1.5%)",
+    "이 섹터의 대장 — 과거 섹터가 뜰 때 평균보다 +2.2%p 더 올랐던 종목",
+    "지금 24시간 +18.2%로 섹터를 이끄는 중"
+   ],
+   "risks": [
+    "이미 많이 오른 종목을 따라 사는 매매 — 하루 변동이 큼, 비중 작게",
+    "시장 신호등 '매수 금지' — 약세 구간에선 이 방법도 본전 수준이었음"
+   ],
+   "metrics": {},
+   "rs7": null,
+   "value24": 27902775775.22065,
+   "ai": {
+    "status": "unverified",
+    "note": "",
+    "positive": null
+   },
+   "valid_hours": 0,
+   "sig_key": "EDEN-sector-RWA"
+  },
+  {
+   "ticker": "ALGO",
+   "setup": "sector_lead",
+   "setup_label": "섹터 대장",
+   "state": "now",
+   "price": 140.0,
+   "chg24": 10.24,
+   "entry": 140.0,
+   "zone_lo": 137.2,
+   "zone_hi": 141.4,
+   "stop": 126.0,
+   "t1": 168.0,
+   "t2": 182.0,
+   "stop_pct": 10.0,
+   "t1_pct": 20.0,
+   "t2_pct": 30.0,
+   "rr1": 2.0,
+   "rr2": 3.0,
+   "score": 70,
+   "group": "RWA",
+   "max_hold_h": 72,
+   "reasons": [
+    "RWA 섹터 과열 (+10% 넘은 종목 4/23, 중앙값 -1.5%)",
+    "이 섹터의 대장 — 과거 섹터가 뜰 때 평균보다 +1.4%p 더 올랐던 종목",
+    "지금 24시간 +10.2%로 섹터를 이끄는 중"
+   ],
+   "risks": [
+    "이미 많이 오른 종목을 따라 사는 매매 — 하루 변동이 큼, 비중 작게",
+    "시장 신호등 '매수 금지' — 약세 구간에선 이 방법도 본전 수준이었음"
+   ],
+   "metrics": {},
+   "rs7": null,
+   "value24": 4700631379.403801,
+   "ai": {
+    "status": "unverified",
+    "note": "",
+    "positive": null
+   },
+   "valid_hours": 0,
+   "sig_key": "ALGO-sector-RWA"
+  }
+ ]
 }
