@@ -40,7 +40,7 @@ def fetch_h1(tk):
         if to:
             p["to"] = to
         j = get("https://api.bithumb.com/v1/candles/minutes/60", p)
-        if not j:
+        if not isinstance(j, list) or not j:
             break
         rows += j
         to = j[-1]["candle_date_time_kst"]
