@@ -2493,19 +2493,52 @@ def brk_replay(e: dict, h1: dict, daily_close: dict, cfg: dict, at_ms: float) ->
     return ev
 
 
+def brk_outcome(e: dict) -> str:
+    """결과를 쉬운 말로: win / even / loss."""
+    r = e.get("ret_pct") or 0
+    return "win" if r > 0.5 else ("even" if r > -0.5 else "loss")
+
+
 def brk_result_text(e: dict) -> str:
-    why = {"stop": "1차 손절 (-7%)", "avg_stop": "평단 손절", "ma_exit": "10일선 이틀 이탈 매도", "time": "기간 만료"}.get(e["exit_reason"], e["exit_reason"])
-    icon = "📗" if (e.get("ret_pct") or 0) > 0 else "📕"
-    steps = []
-    if e.get("added"):
-        steps.append("+3% 추가 매수")
-    if e.get("half"):
-        steps.append("+20% 절반 익절")
+    """종료된 돌파 추천 결과 — 무슨 일이 있었는지 한 줄씩 쉬운 말로."""
+    r = e.get("ret_pct") or 0
+    oc = brk_outcome(e)
+    icon = {"win": "📗", "even": "⚖️", "loss": "📕"}[oc]
+    head = {"win": "수익", "even": "본전 정리", "loss": "손절"}[oc]
     day = (e.get("issued_at") or "")[5:10].replace("-", "/")
-    return (f"{icon} {label(e['ticker'])} {BRK_LABEL.get(e['setup'], e['setup'])}\n"
-            f"   {day} {fmt_krw(e['entry'])} 추천 → {fmt_krw(e['exit_price'])} {why}"
-            + (f" ({' · '.join(steps)})" if steps else "")
-            + f"\n   결과 <b>{e['ret_pct']:+.1f}%</b> (계획 금액 대비)")
+    avg = (e["entry"] + e["add_px"]) / 2 if e.get("added") else e["entry"]
+    lines = [f"{icon} <b>{label(e['ticker'])} — {head} {r:+.1f}%</b>",
+             f"   {day} {BRK_LABEL.get(e['setup'], e['setup'])} 때 {fmt_krw(e['entry'])}에 절반 샀다면"]
+    if e.get("added"):
+        lines.append(f"   → +3%({fmt_krw(e['add_px'])}) 올라서 나머지 절반 추가 (평단 {fmt_krw(avg)})")
+    if e.get("half"):
+        lines.append(f"   → +20%({fmt_krw(e['tp_px'])})에서 절반 익절")
+    why = e.get("exit_reason")
+    if why == "avg_stop":
+        lines.append(f"   → 다시 평단({fmt_krw(e['exit_price'])})까지 내려와서 손해 없이 정리"
+                     + (" — 수수료만 빠짐" if oc == "even" else ""))
+    elif why == "stop":
+        lines.append(f"   → 오르지 못하고 손절선(-7%, {fmt_krw(e['exit_price'])}) 닿아서 정리 — 절반만 샀으니 손실은 약 -3.5%")
+    elif why == "ma_exit":
+        lines.append(f"   → 일봉이 10일선 아래로 이틀 마감해서 {fmt_krw(e['exit_price'])}에 정리")
+    elif why == "time":
+        lines.append(f"   → 보유 기간이 끝나서 {fmt_krw(e['exit_price'])}에 정리")
+    return "\n".join(lines)
+
+
+def brk_month_line(ledger: list, at_ms: float) -> str:
+    """이번 달 끝난 추천(실제 알림 간 것) 성적 한 줄."""
+    ym = datetime.fromtimestamp(at_ms / 1000, KST).strftime("%Y-%m")
+    rows = [e for e in ledger if e["status"] == "closed" and e.get("gate") != "STOP" and e.get("ret_pct") is not None
+            and datetime.fromtimestamp(e["exit_ts"] / 1000, KST).strftime("%Y-%m") == ym]
+    if not rows:
+        return ""
+    c = {"win": 0, "even": 0, "loss": 0}
+    for e in rows:
+        c[brk_outcome(e)] += 1
+    tot = sum(e["ret_pct"] for e in rows)
+    return (f"📊 이번 달 {len(rows)}건: 수익 {c['win']} · 본전 {c['even']} · 손절 {c['loss']}"
+            f" → 합계 {tot:+.1f}% (추천 하나에 100만 원씩이면 {tot * 1e4:+,.0f}원)")
 
 
 def brk_stats(ledger: list) -> dict:
@@ -2609,7 +2642,10 @@ def run_breakout(store, at_ms: int, gate: str) -> list:
             slack_post(f"🆕 돌파 추천 {label(e['ticker'])}", [_md(brk_alert_text(e, gate, cfg).replace("<b>", "*").replace("</b>", "*").replace("<pre>", "```").replace("</pre>", "```"))], tg=False)
     if results:
         body = "\n\n".join(results)
-        telegram_send("📒 <b>돌파 추천 결과</b> (매수 신호 아님)\n\n" + body, html=True)
+        ml = brk_month_line(ledger, at_ms)
+        if ml:
+            body += "\n\n" + ml
+        telegram_send("📒 <b>돌파 추천 결과</b> (매수 신호 아님 — 알림대로 샀다면 어땠는지)\n※ % 는 계획 금액(1차+2차 전부) 대비\n\n" + body, html=True)
         if SLACK_BOT_TOKEN:
             slack_post("📒 돌파 추천 결과", [_md(body.replace("<b>", "*").replace("</b>", "*"))], tg=False)
     return fresh

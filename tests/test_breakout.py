@@ -86,7 +86,7 @@ def test_replay_half_then_ma_exit():
     rest = 0.25 * ((119 / 100 - 1) * 100 - bot.BRK_FEE) + 0.25 * ((119 / 103 - 1) * 100 - bot.BRK_FEE)
     assert abs(e["ret_pct"] - (half + rest)) < 0.05, (e["ret_pct"], half + rest)
     txt = bot.brk_result_text(e)
-    assert "📗" in txt and "+3% 추가 매수" in txt and "+20% 절반 익절" in txt and "10일선" in txt, txt
+    assert "📗" in txt and "나머지 절반 추가" in txt and "+20%" in txt and "절반 익절" in txt and "10일선" in txt, txt
 
 
 def test_alert_text_and_stats():
@@ -138,3 +138,16 @@ if __name__ == "__main__":
     for name, fn in list(globals().items()):
         if name.startswith("test_"):
             fn(); print("ok", name)
+
+
+def test_result_text_even_and_month_line():
+    e = entry(100)
+    t_exit = T0 + 5 * H
+    e.update(status="closed", added=True, exit_reason="avg_stop", exit_price=101.5, ret_pct=-0.06, exit_ts=t_exit, gate="SELECTIVE")
+    txt = bot.brk_result_text(e)
+    assert "⚖️" in txt and "본전 정리" in txt and "수수료만 빠짐" in txt and "101.5원" in txt, txt
+    w = entry(100); w.update(status="closed", ret_pct=4.0, exit_ts=t_exit, gate="GO")
+    l = entry(100); l.update(status="closed", ret_pct=-3.5, exit_ts=t_exit, gate="GO", exit_reason="stop", exit_price=93)
+    s = bot.brk_month_line([e, w, l], t_exit)
+    assert "3건" in s and "수익 1" in s and "본전 1" in s and "손절 1" in s and "+0.4%" in s, s
+    assert "손실은 약 -3.5%" in bot.brk_result_text(l)
