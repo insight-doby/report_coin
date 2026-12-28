@@ -395,9 +395,12 @@ COMMANDS = [
     ("coins", "코인별 평생 성적"),
     ("realized", "실현손익 (판 것만 · 기간별)"),
     ("export", "매매 기록 파일 내보내기 (엑셀)"),
+    ("trend", "추세 자동매매 (가상) 현황"),
     ("help", "사용법"),
 ]
 WORDS = {
+    "trend_stop": ["정지", "멈춰"], "trend_go": ["재개"],
+    "trend": ["추세", "자동매매", "가상"],
     "brief": ["브리핑", "아침", "시장"],
     "signals": ["추천성적", "추천 성적", "추천"],
     "year": ["올해", "실질", "연간"],
@@ -2161,6 +2164,9 @@ class Bot:
                    + "\n울린 알림: " + (", ".join(fired[:8]) + (" 외" if len(fired) > 8 else "") if fired else "없음"))
         if m.get("gate") == "STOP":
             out.append("<i>오늘 할 일: 새 코인 매수 쉬기 · 계획한 추매만 · 정리선은 일봉 마감으로 판단</i>")
+        tl = TrendPaper(self.db).brief_line()
+        if tl:
+            out.append(tl)
         return "\n\n".join(out)
 
     # ── 추천 따라 산 매매 (돌파 추천·기존 추천과 실제 체결 연결) ──
@@ -2430,6 +2436,17 @@ class Bot:
                  + "\n".join(f"/{c} {d}" for c, d in COMMANDS[:-1])
                  + "\n\n예) '계좌', '점검', '보유', '승률', '주문', '목표'\n체결·입금은 자동으로 알려드려요.")
             return
+        if cmd in ("trend", "trend_stop", "trend_go"):
+            tp = TrendPaper(self.db)
+            if cmd == "trend_stop":
+                tp.set_paused(True)
+                send("⏸ 추세 자동매매(가상)를 멈췄어요. 들고 있는 가상 코인은 그대로 두고, 새 매매만 안 해요. '재개'라고 보내면 다시 시작해요.")
+            elif cmd == "trend_go":
+                tp.set_paused(False)
+                send("▶️ 추세 자동매매(가상)를 다시 시작해요. 다음 자정부터 신호대로 움직여요.")
+            else:
+                send(tp.status_text())
+            return
         if cmd == "orders":
             try:
                 self.sync_fills()
@@ -2571,6 +2588,26 @@ class Bot:
     def scheduled(self):
         d = kst(now_ts())
         today = f"{d:%Y-%m-%d}"
+        try:
+            tp = TrendPaper(self.db)
+            if self.db.get(tp.KEY) is None:                 # 첫 시작: 상태 만들고 안내 + 같은 코드로 과거 재생
+                st0 = tp.state(); st0["last_day"] = today if d.hour >= TREND_WINDOW_H else None
+                tp.save(st0)
+                send("🤖 <b>추세 자동매매 1단계: 가상 매매를 시작했어요</b>\n실제 주문은 하나도 안 나가요.\n\n"
+                     f"• 가상 예산 {man(TREND_BUDGET)} (" + ", ".join(f"{c} {w*100:.0f}%" for c, w in TREND_SPLIT.items()) + ")\n"
+                     "• 매일 자정 직후: 어제 일봉 종가가 20일 평균 위면 보유, 아래면 현금\n"
+                     f"• 안전장치: 1회 주문 {man(TREND_MAX_ORDER)} 이하, 예산 대비 -{TREND_MAX_DD:.0f}% 넘으면 자동 정지, 하루 한 번만\n"
+                     "• 매매할 때만 알려드리고, 아침 브리핑에 상태 한 줄이 붙어요\n"
+                     "• '추세'라고 보내면 현황, '정지' / '재개'로 멈추고 다시 시작")
+                try:
+                    send(tp.replay_text())
+                    send(tp.status_text())
+                except (BithumbError, requests.RequestException) as e:
+                    log(f"추세 재생 실패: {type(e).__name__}")
+            elif d.hour < TREND_WINDOW_H or tp.state().get("last_day") != today:
+                tp.run_daily()
+        except (BithumbError, requests.RequestException) as e:
+            log(f"추세 가상매매 실패: {type(e).__name__} {e}")
         y = self.db.get("ytd")
         if (not y or y.get("y0") != self.bounds()["year"]
                 or (d.hour >= 5 and kst(y.get("computed", 0)).strftime("%Y-%m-%d") != today)):
@@ -2607,6 +2644,196 @@ class Bot:
             if txt:
                 send_photo(chart_monthly(self))
                 send(txt)
+
+
+# ───────────────────────── 추세 추종 자동매매 — 1단계: 가상 매매 (2026-12-28) ─────────────────────────
+# 규칙 (analysis/2026-12-핵심전략-재설계.md): 빗썸 일봉(자정 마감) 종가가 20일 평균 위면 보유, 아래면 현금.
+# 자정 직후 한 번 판단해서 '지금 가격'으로 가상 체결한다. 실제 주문은 절대 내지 않는다 (주문 함수 자체가 없음).
+# 안전장치는 실전 때와 똑같이 미리 돌려 본다: 1회 주문 상한, 예산 상한, 누적 손실 한도, 하루 한 번만, 비상 정지.
+TREND_BUDGET = float(os.environ.get("COINBOT_TREND_BUDGET", "2000000"))          # 가상 예산 (원)
+TREND_SPLIT = {k: float(v) for k, v in (p.split(":") for p in os.environ.get("COINBOT_TREND_SPLIT", "BTC:0.6,ETH:0.4").split(","))}
+TREND_MA = int(os.environ.get("COINBOT_TREND_MA", "20"))
+TREND_MAX_ORDER = float(os.environ.get("COINBOT_TREND_MAX_ORDER", "3000000"))   # 1회 주문 상한 (원)
+TREND_MAX_DD = float(os.environ.get("COINBOT_TREND_MAX_DD_PCT", "15"))          # 예산 대비 누적 손실 한도(%) → 넘으면 정지
+TREND_FEE = 0.04          # 빗썸 수수료 편도 %
+TREND_SLIP = 0.05         # 가상 체결 미끄러짐 여유 편도 %
+TREND_WINDOW_H = 3        # 자정 뒤 몇 시간 안에만 판단 (서버가 늦게 켜져도 엉뚱한 시각에 매매하지 않게)
+
+
+def trend_decide(closes, ma=TREND_MA):
+    """완성된 일봉 종가 목록(오래된→최근) → (보유할지, 종가, 평균, 평균 대비 %). 데이터 부족이면 None."""
+    if len(closes) < ma:
+        return None
+    m = sum(closes[-ma:]) / ma
+    c = closes[-1]
+    return c > m, c, m, (c / m - 1) * 100
+
+
+def trend_fill(side, px, krw=None, qty=None):
+    """가상 체결: 사면 (받는 수량, 쓴 돈), 팔면 (판 수량, 받는 돈). 수수료·미끄러짐 반영."""
+    if side == "buy":
+        p = px * (1 + TREND_SLIP / 100)
+        q = krw * (1 - TREND_FEE / 100) / p
+        return q, krw
+    p = px * (1 - TREND_SLIP / 100)
+    return qty, qty * p * (1 - TREND_FEE / 100)
+
+
+def trend_replay(rows, budget, ma=TREND_MA):
+    """같은 판단·체결 함수로 과거 일봉 재생. rows: [(날짜, 시가, 종가)] 오래된→최근. 판단은 종가, 체결은 다음날 시가.
+    반환: (최종 평가액, 매수 횟수, 최대 낙폭 %, 그냥 보유 수익률 %)"""
+    cash, q, buys, peak, mdd = budget, 0.0, 0, budget, 0.0
+    for i in range(ma, len(rows)):
+        dec = trend_decide([r[2] for r in rows[:i]], ma)
+        if dec is None:
+            continue
+        o = rows[i][1]
+        if dec[0] and q == 0:
+            q, _ = trend_fill("buy", o, krw=cash); cash = 0; buys += 1
+        elif not dec[0] and q > 0:
+            _, cash = trend_fill("sell", o, qty=q); q = 0
+        eq = cash + q * rows[i][2]
+        peak = max(peak, eq); mdd = min(mdd, eq / peak - 1)
+    final = cash + q * rows[-1][2]
+    bh = (rows[-1][2] / rows[ma][1] - 1) * 100 if len(rows) > ma else 0
+    return final, buys, mdd * 100, bh
+
+
+class TrendPaper:
+    KEY = "trend_paper"
+
+    def __init__(self, db):
+        self.db = db
+
+    def state(self):
+        s = self.db.get(self.KEY)
+        if not s:
+            s = {"started": now_ts(), "budget": TREND_BUDGET, "paused": False, "last_day": None,
+                 "sleeves": {c: {"cash": round(TREND_BUDGET * w), "qty": 0.0, "cost": 0.0, "since": None}
+                             for c, w in TREND_SPLIT.items()},
+                 "trades": [], "notes": []}
+        return s
+
+    def save(self, s):
+        self.db.put(self.KEY, s)
+
+    def daily_closes(self, coin, n=TREND_MA + 6):
+        """완성된 일봉만 (오늘 진행 중인 봉 제외). [(날짜, 시가, 종가)] 오래된→최근."""
+        data = bget("/v1/candles/days", {"market": f"KRW-{coin}", "count": n}, private=False)
+        today = f"{kst(now_ts()):%Y-%m-%d}"
+        rows = sorted(((r["candle_date_time_kst"][:10], fnum(r.get("opening_price")), fnum(r["trade_price"]))
+                       for r in data), key=lambda x: x[0])
+        return [r for r in rows if r[0] < today]
+
+    def value(self, s, prices):
+        return sum(v["cash"] + v["qty"] * prices.get(c, 0) for c, v in s["sleeves"].items())
+
+    def run_daily(self, force=False):
+        """자정 직후 하루 한 번. 신호대로 가상 매매하고, 바뀐 게 있으면 알린다."""
+        d = kst(now_ts())
+        today = f"{d:%Y-%m-%d}"
+        s = self.state()
+        if s.get("last_day") == today and not force:
+            return None
+        if not force and d.hour >= TREND_WINDOW_H:           # 시간이 지나 버렸으면 오늘은 건너뜀 (기록만)
+            s["last_day"] = today
+            s["notes"] = (s.get("notes", []) + [f"{today} 판단 시각 지남 → 건너뜀"])[-20:]
+            self.save(s)
+            return None
+        prices = fetch_prices(list(s["sleeves"]))
+        msgs, sig = [], {}
+        for coin, sl in s["sleeves"].items():
+            rows = self.daily_closes(coin)
+            dec = trend_decide([r[2] for r in rows])
+            px = prices.get(coin)
+            if dec is None or not px:
+                msgs.append(f"⚠️ {coin} 시세를 못 받아서 오늘은 판단 안 함")
+                continue
+            want, c, m, gap = dec
+            sig[coin] = dec
+            if s.get("paused"):
+                continue
+            if want and sl["qty"] == 0:
+                krw = min(sl["cash"], TREND_MAX_ORDER)                     # 안전장치: 1회 상한
+                if krw < 5000:
+                    continue
+                q, spent = trend_fill("buy", px, krw=krw)
+                sl.update(cash=sl["cash"] - spent, qty=q, cost=spent, since=now_ts())
+                s["trades"].append({"ts": now_ts(), "coin": coin, "side": "buy", "px": px, "qty": q, "krw": spent})
+                msgs.append(f"🟢 <b>{coin} 가상 매수</b> {price_txt(px)} · {man(spent)}\n"
+                            f"   어제 종가 {price_txt(c)} > 20일 평균 {price_txt(m)} ({pct(gap)})")
+            elif not want and sl["qty"] > 0:
+                q, got = trend_fill("sell", px, qty=sl["qty"])
+                pnl = got - sl["cost"]
+                s["trades"].append({"ts": now_ts(), "coin": coin, "side": "sell", "px": px, "qty": q, "krw": got,
+                                    "pnl": pnl, "pct": pnl / sl["cost"] * 100 if sl["cost"] else 0})
+                sl.update(cash=sl["cash"] + got, qty=0.0, cost=0.0, since=None)
+                msgs.append(f"🔴 <b>{coin} 가상 매도</b> {price_txt(px)} · {man(got)} ({man(pnl, sign=True)}, "
+                            f"{pct(s['trades'][-1]['pct'])})\n   어제 종가 {price_txt(c)} < 20일 평균 {price_txt(m)} ({pct(gap)})")
+        eq = self.value(s, prices)
+        if not s.get("paused") and eq < s["budget"] * (1 - TREND_MAX_DD / 100):   # 안전장치: 누적 손실 한도
+            s["paused"] = True
+            msgs.append(f"⛔ 가상 계좌가 예산 대비 -{TREND_MAX_DD:.0f}%를 넘어서 자동으로 멈췄어요. '재개'라고 보내면 다시 시작해요.")
+        s["last_day"] = today
+        s["last_sig"] = {k: {"hold": v[0], "close": v[1], "ma": v[2], "gap": v[3]} for k, v in sig.items()}
+        self.save(s)
+        if msgs:
+            send("🤖 <b>추세 자동매매 (가상)</b> · 실제 주문 아님\n\n" + "\n\n".join(msgs)
+                 + f"\n\n가상 계좌 {man(eq)} ({pct((eq / s['budget'] - 1) * 100)})")
+        return msgs
+
+    def status_text(self):
+        s = self.state()
+        prices = fetch_prices(list(s["sleeves"]))
+        out = ["🤖 <b>추세 자동매매 — 가상 매매 중</b> (실제 주문 없음)",
+               "규칙: 자정 일봉 종가가 20일 평균 위면 보유, 아래면 현금" + (" · ⏸ 정지됨" if s.get("paused") else "")]
+        for coin, sl in s["sleeves"].items():
+            try:
+                dec = trend_decide([r[2] for r in self.daily_closes(coin)])
+            except (BithumbError, requests.RequestException):
+                dec = None
+            px = prices.get(coin, 0)
+            if sl["qty"] > 0:
+                val = sl["qty"] * px
+                line = f"🟢 <b>{coin}</b> 보유 · {man(val)} ({pct((val / sl['cost'] - 1) * 100) if sl['cost'] else '-'})"
+            else:
+                line = f"⚪ <b>{coin}</b> 현금 {man(sl['cash'])}"
+            if dec:
+                line += (f"\n   어제 종가 {price_txt(dec[1])} / 20일 평균 {price_txt(dec[2])} ({pct(dec[3])})"
+                         f" → 오늘 밤 기준 {'보유' if dec[0] else '현금'}")
+            out.append(line)
+        eq = self.value(s, prices)
+        sells = [t for t in s["trades"] if t["side"] == "sell"]
+        out.append(f"가상 계좌 {man(eq)} / 시작 {man(s['budget'])} ({pct((eq / s['budget'] - 1) * 100)})"
+                   f" · 매매 {len(s['trades'])}번, 끝난 매매 {len(sells)}번 (수익 {sum(1 for t in sells if t['pnl'] > 0)})")
+        out.append(f"시작 {kst(s['started']):%m/%d} · 자정 직후 하루 한 번 판단 · '정지' / '재개'로 멈추고 다시 시작")
+        return "\n\n".join(out)
+
+    def replay_text(self, days=200):
+        out = ["🧪 <b>같은 코드로 지난 일봉 다시 돌려 보기</b> (판단은 종가, 체결은 다음날 시가, 수수료·미끄러짐 포함)"]
+        for coin, w in TREND_SPLIT.items():
+            rows = self.daily_closes(coin, n=days)
+            if len(rows) <= TREND_MA + 5:
+                continue
+            b = TREND_BUDGET * w
+            final, buys, mdd, bh = trend_replay(rows, b)
+            out.append(f"<b>{coin}</b> {rows[TREND_MA][0][5:]}~{rows[-1][0][5:]}: 규칙대로 {pct((final / b - 1) * 100)}"
+                       f" (매수 {buys}번, 최대 낙폭 {pct(mdd)}) · 그냥 보유 {pct(bh)}")
+        return "\n".join(out)
+
+    def brief_line(self):
+        s = self.db.get(self.KEY)
+        if not s or not s.get("last_sig"):
+            return ""
+        parts = [f"{c} {'🟢보유' if v['hold'] else '⚪현금'}({pct(v['gap'])})" for c, v in s["last_sig"].items()]
+        return "🤖 추세 가상매매: " + " · ".join(parts) + (" · ⏸정지" if s.get("paused") else "")
+
+    def set_paused(self, on: bool):
+        s = self.state()
+        s["paused"] = on
+        if not on and self.db.get(self.KEY) is None:
+            pass
+        self.save(s)
 
 
 # ───────────────────────── 호가·체결 실시간 기록 (웹소켓, 공개 시세만) ─────────────────────────
